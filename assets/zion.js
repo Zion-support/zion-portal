@@ -50,23 +50,76 @@
 
   const form = document.getElementById("ticket");
   const box = document.getElementById("tickets");
-  function render() {
-    if (!box) return;
-    const items = JSON.parse(localStorage.getItem("zion-portal-tickets") || "[]");
-    box.innerHTML = items.length
-      ? items.map((t) => `<article class="card"><h3>${t.title}</h3><p>${t.body || ""}</p><p class="mono">${t.created}</p></article>`).join("")
-      : `<article class="card"><h3>No tickets yet</h3><p>Create a note. It will not leave this browser.</p></article>`;
+  const status = document.getElementById("ticket-status");
+  const storageKey = "zion-portal-tickets";
+  function report(message) {
+    if (status) status.textContent = message;
   }
-  if (form) {
-    render();
+  function readNotes() {
+    const saved = localStorage.getItem(storageKey);
+    const items = saved === null ? [] : JSON.parse(saved);
+    if (!Array.isArray(items) || items.some((item) => !item ||
+        typeof item.title !== "string" || typeof item.created !== "string" ||
+        (item.body !== undefined && typeof item.body !== "string"))) {
+      throw new Error("Stored notes are not readable");
+    }
+    return items;
+  }
+  function render(items) {
+    const cards = items.length ? items : [{
+      title: "No notes yet",
+      body: "Create a note. It will not leave this browser.",
+      created: ""
+    }];
+    const fragment = document.createDocumentFragment();
+    for (const item of cards) {
+      const article = document.createElement("article");
+      article.className = "card";
+      const title = document.createElement("h3");
+      title.textContent = item.title;
+      const body = document.createElement("p");
+      body.className = "note-body";
+      body.textContent = item.body || "";
+      article.append(title, body);
+      if (item.created) {
+        const created = document.createElement("p");
+        created.className = "mono";
+        created.textContent = item.created;
+        article.append(created);
+      }
+      fragment.append(article);
+    }
+    box.replaceChildren(fragment);
+  }
+  if (form && box) {
+    try {
+      render(readNotes());
+    } catch {
+      report("Saved notes could not be opened. Existing data has not been changed. Keep a separate copy of any new note before leaving this page.");
+    }
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const data = Object.fromEntries(new FormData(form).entries());
-      const items = JSON.parse(localStorage.getItem("zion-portal-tickets") || "[]");
-      items.unshift({ ...data, created: new Date().toISOString() });
-      localStorage.setItem("zion-portal-tickets", JSON.stringify(items));
+      const title = String(data.title || "").trim();
+      if (!title) {
+        report("Add a title before saving your note.");
+        return;
+      }
+      let items;
+      try {
+        items = readNotes();
+        items.unshift({ title, body: String(data.body || ""), created: new Date().toISOString() });
+        localStorage.setItem(storageKey, JSON.stringify(items));
+      } catch {
+        report("This note could not be saved on this device. Your text is still in the form. Copy it somewhere safe before leaving this page.");
+        return;
+      }
       form.reset();
-      render();
+      render(items);
+      report("Note saved on this device. It has not been sent to Zion.");
     });
+    const fields = document.getElementById("note-fields");
+    if (fields) fields.disabled = false;
   }
 })();
+
