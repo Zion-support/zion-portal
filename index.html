@@ -4,47 +4,53 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Zion Portal · Zion Tech Group</title>
-  <meta name="description" content="No account. Notes stay in the browser. For a hosted workspace, start with Discovery or email Kleber."/>
+  <meta name="description" content="Prepare service notes on this device, explore the Zion app network and start free online Discovery. Contact Zion Commercial by email when you are ready to discuss the brief."/>
   <meta name="theme-color" content="#0b1221"/>
   <link rel="icon" href="./favicon.svg"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap"/>
   <link rel="stylesheet" href="./assets/zion.css"/>
-  <link rel="canonical" href="https://portal.ziontechgroup.com/"/>
+  <link rel="canonical" href="https://ziontechgroup.com/zion-portal/"/>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="top">
   <a class="brand" href="https://ziontechgroup.com/zion-network/"><span class="z" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 9.5h16l-10.5 13H24" stroke="#0b1221" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span>Zion <span style="color:var(--muted);font-weight:500">Network</span></span></a>
-  <nav class="nav"><a class="" href="https://ziontechgroup.com/zion-network/">Network</a>
+  <nav class="nav" aria-label="Zion app navigation"><a class="" href="https://ziontechgroup.com/zion-network/">Network</a>
 <a class="" href="https://ziontechgroup.com/zion-agents/">Agents</a>
-<a class="" href="https://ziontechgroup.com/zion-discovery/">Discovery</a>
+<a href="https://ziontechgroup.com/en/discovery/">Discovery</a>
 <a class="" href="https://ziontechgroup.com/zion-plans/">Plans</a>
 <a class="" href="https://ziontechgroup.com/zion-field/">Field</a>
 <a class="" href="https://ziontechgroup.com/zion-status/">Status</a>
 <a class="" href="https://ziontechgroup.com/zion-tools/">Tools</a>
-<a class="active" href="https://ziontechgroup.com/zion-portal/">Portal</a></nav>
+<a class="active" href="https://ziontechgroup.com/zion-portal/" aria-current="page">Portal</a></nav>
   <span class="spacer"></span>
-  <a class="cta" href="https://calendly.com/kleber-ziontechgroup" target="_blank" rel="noreferrer">Book a call</a>
+  <a class="cta" href="mailto:commercial@ziontechgroup.com">Email Commercial</a>
 </header>
-<main>
+<main id="main-content" tabindex="-1">
   <section class="hero"><div class="wrap">
     <p class="kicker">Client</p>
-    <h1>Briefs and tickets on this device.</h1>
-    <p class="lead">No account. Notes stay in the browser. For a hosted workspace, start with Discovery or email Kleber.</p>
+    <h1>Prepare your next service brief.</h1>
+    <p class="lead">Record the scope, location, proposed window and next question in a note on this device. Saving a note does not send it to Zion or create a service request. Use free online Discovery to explore your options, then continue with Commercial by email.</p>
     <div class="row">
-      <a class="cta" href="https://ziontechgroup.com/discovery/" target="_blank" rel="noreferrer">Start free online Discovery</a>
-      <a class="ghost" href="https://ziontechgroup.com" target="_blank" rel="noreferrer">ziontechgroup.com</a>
+      <a class="cta" href="https://ziontechgroup.com/en/discovery/">Start free online Discovery</a>
+      <a class="ghost" href="https://ziontechgroup.com/apps/">Explore tools and guides</a>
     </div>
   </div></section>
   <div class="wrap">
         <section class="grid g-2">
           <article class="card">
             <h3>New note</h3>
-            <form id="ticket">
-              <label>Title</label><input name="title" required/>
-              <label style="margin-top:8px">Detail</label><textarea name="body"></textarea>
+            <p id="note-help">Notes stay in this browser. Keep a separate copy of anything you need to retain.</p>
+            <form id="ticket" aria-describedby="note-help">
+              <fieldset id="note-fields" disabled>
+              <label for="note-title">Title</label><input id="note-title" name="title" required/>
+              <label for="note-body" style="margin-top:8px">Detail</label><textarea id="note-body" name="body"></textarea>
               <button class="cta" style="margin-top:12px" type="submit">Save on this device</button>
+              </fieldset>
             </form>
+            <p id="ticket-status" role="status" aria-live="polite" aria-atomic="true"></p>
+            <noscript><p>Enable JavaScript to save notes on this device. You can also email commercial@ziontechgroup.com directly.</p></noscript>
           </article>
           <div id="tickets"></div>
         </section></div>
@@ -53,12 +59,13 @@
   <div>
     <div class="brand"><span class="z" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 9.5h16l-10.5 13H24" stroke="#0b1221" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span><strong>Zion Tech Group</strong></div>
     <p>AI & IT services for measurable growth. Official menu: Discovery, Consulting, Starter, Growth.</p>
-    <p><a href="mailto:kleber@ziontechgroup.com">kleber@ziontechgroup.com</a><br>+1 302 464 0950<br>364 E Main St STE 1008, Middletown, DE 19709</p>
+    <p><a href="mailto:commercial@ziontechgroup.com">commercial@ziontechgroup.com</a><br><a href="https://wa.me/5511976140076">WhatsApp +55 11 97614-0076</a><br>364 E Main St STE 1008, Middletown, DE 19709</p>
   </div>
-  <div><strong>Network</strong><p><a href="https://ziontechgroup.com/zion-network/">network.ziontechgroup.com</a> · <a href="https://ziontechgroup.com/zion-network/">zion-network</a><br><a href="https://ziontechgroup.com/zion-agents/">agents.ziontechgroup.com</a> · <a href="https://ziontechgroup.com/zion-agents/">zion-agents</a><br><a href="https://ziontechgroup.com/zion-discovery/">discovery.ziontechgroup.com</a> · <a href="https://ziontechgroup.com/zion-discovery/">zion-discovery</a><br><a href="https://ziontechgroup.com/zion-plans/">plans.ziontechgroup.com</a> · <a href="https://ziontechgroup.com/zion-plans/">zion-plans</a><br><a href="https://ziontechgroup.com/zion-field/">field.ziontechgroup.com</a> · <a href="https://ziontechgroup.com/zion-field/">zion-field</a><br><a href="https://ziontechgroup.com/zion-status/">status.ziontechgroup.com</a> · <a href="https://ziontechgroup.com/zion-status/">zion-status</a><br><a href="https://ziontechgroup.com/zion-tools/">tools.ziontechgroup.com</a> · <a href="https://ziontechgroup.com/zion-tools/">zion-tools</a><br><a href="https://ziontechgroup.com/zion-portal/">portal.ziontechgroup.com</a> · <a href="https://ziontechgroup.com/zion-portal/">zion-portal</a></p></div>
+  <div><strong>Network</strong><p><a href="https://ziontechgroup.com/zion-network/">network.ziontechgroup.com</a> · <a href="https://ziontechgroup.com/zion-network/">zion-network</a><br><a href="https://ziontechgroup.com/zion-agents/">agents.ziontechgroup.com</a> · <a href="https://ziontechgroup.com/zion-agents/">zion-agents</a><br><a href="https://ziontechgroup.com/en/discovery/">Free online Discovery</a><br><a href="https://ziontechgroup.com/zion-plans/">plans.ziontechgroup.com</a> · <a href="https://ziontechgroup.com/zion-plans/">zion-plans</a><br><a href="https://ziontechgroup.com/zion-field/">field.ziontechgroup.com</a> · <a href="https://ziontechgroup.com/zion-field/">zion-field</a><br><a href="https://ziontechgroup.com/zion-status/">status.ziontechgroup.com</a> · <a href="https://ziontechgroup.com/zion-status/">zion-status</a><br><a href="https://ziontechgroup.com/zion-tools/">tools.ziontechgroup.com</a> · <a href="https://ziontechgroup.com/zion-tools/">zion-tools</a><br><a href="https://ziontechgroup.com/zion-portal/">portal.ziontechgroup.com</a> · <a href="https://ziontechgroup.com/zion-portal/">zion-portal</a></p></div>
   <div><strong>Source</strong><p><a href="https://ziontechgroup.com">ziontechgroup.com</a><br>
   <a href="https://github.com/Zion-support">github.com/Zion-support</a></p></div>
 </div></footer>
 <script src="./assets/zion.js"></script>
 </body>
 </html>
+

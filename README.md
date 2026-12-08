@@ -32,4 +32,23 @@ GitHub Pages is already enabled on `main` (`/`). HTTPS certificate provisions af
 
 Official commercial menu (only these four): Free online Discovery · Consulting $499 · Starter $2,500 · Growth $8,000/mo.
 
-Contact: kleber@ziontechgroup.com · +1 302 464 0950 · 364 E Main St STE 1008, Middletown, DE 19709
+Contact: commercial@ziontechgroup.com · WhatsApp +55 11 97614-0076 · 364 E Main St STE 1008, Middletown, DE 19709
+
+## Local notes
+
+The portal stores notes only in this browser, under the existing `zion-portal-tickets` storage key. It does not submit a service ticket or email the note. Stored note fields are rendered as text, including any HTML characters. If storage cannot be read or written, the page reports the problem and keeps the unsaved form text and existing stored data.
+
+Free Discovery opens the [English online questionnaire](https://ziontechgroup.com/en/discovery/). Commercial discussions can continue by email; no meeting is required to prepare a brief.
+
+## Validation
+
+Use Node.js 22 or later:
+
+```sh
+npm ci --ignore-scripts
+node --check assets/zion.js
+npm test
+```
+
+The test suite uses a local DOM with external resource loading disabled. It checks literal note rendering, persistence, malformed or unavailable storage, write failures, accessible form feedback, and disabled note fields when JavaScript is unavailable. It never sends a questionnaire or email.
+
